@@ -39,4 +39,4 @@ and JavaScript debugging techniques into an interactive virtual pet.
 
 ## Live Website
 
-Coming soon.
+[Live Website](https://ifeellikeabir.github.io/project-3-devtools/)
