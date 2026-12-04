@@ -9,7 +9,27 @@ $(function() { // Makes sure that your function is called once all the DOM eleme
     $('.exercise-button').click(clickedExerciseButton);
     $('.sleep-button').click(clickedSleepButton);
   
+    // Project 3 - Console Logging
 
+console.info("Giga Pet: Application started successfully.");
+console.log("Giga Pet: Ready to play!");
+
+console.warn("Giga Pet: Low energy warning (demo).");
+
+console.error("Giga Pet: System error (demo).");
+
+console.table([pet_info]);
+
+console.group("Giga Pet Status");
+console.log("Name:", pet_info.name);
+console.log("Weight:", pet_info.weight);
+console.log("Happiness:", pet_info.happiness);
+console.groupEnd();
+
+console.log(
+    "%c Giga Pet DevTools Project",
+    "color: blue; font-size: 20px; font-weight: bold;"
+);
   
     
   })

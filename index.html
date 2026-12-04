@@ -157,6 +157,38 @@ button:active {
   .stage { height: 300px; }
   #monkey { width: 250px; }
 }
+#devtools-panel {
+  padding: 18px;
+  border: 2px solid #d6e2ed;
+  border-radius: 15px;
+  background: #f0f7ff;
+}
+
+#devtools-panel summary {
+  font-weight: bold;
+  cursor: pointer;
+  color: #29465b;
+}
+
+#devtools-panel button {
+  font-size: 14px;
+  padding: 12px;
+  margin-top: 5px;
+}
+
+#bonus {
+  width: 80px;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+}
+
+#debug-result {
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+  font-weight: bold;
+}
 </style>
 </head>
 
@@ -277,7 +309,32 @@ button:active {
       <button id="exercise">Exercise</button>
       <button id="sleep">Sleep</button>
     </div>
-  </section>
+  <details id="devtools-panel" style="margin-top: 25px;">
+  <summary>Project 3 - DevTools Practice</summary>
+
+  <p>Open Chrome DevTools to test these features.</p>
+
+  <div class="buttons">
+    <button id="log-stats">Log Pet Stats</button>
+    <button id="missing-image">Missing Image Error</button>
+    <button id="type-error">Trigger TypeError</button>
+    <button id="slow-click">Trigger Slow Click</button>
+  </div>
+
+  <h3>Happiness Debugger</h3>
+
+  <label>Happiness Bonus:</label>
+  <input type="number" id="bonus" value="10">
+
+  <p>
+    <input type="checkbox" id="replay-bug">
+    Replay Original Bug
+  </p>
+
+  <button id="preview-happiness">Preview Happiness</button>
+
+  <p id="debug-result">Waiting for preview...</p>
+</details></section>
 </main>
 
 <script>
@@ -397,6 +454,72 @@ $("#happyFace").show();
   });
 
   updatePet();
+ // Project 3 - Console Logging
+
+console.info("Giga Pet: Application started successfully.");
+console.log("Giga Pet: Ready to play!");
+
+console.warn("Giga Pet: Low energy warning (demo).");
+
+console.error("Giga Pet: System error (demo).");
+
+console.table([pet_info]);
+
+console.group("Giga Pet Status");
+console.log("Name:", pet_info.name);
+console.log("Weight:", pet_info.weight);
+console.log("Happiness:", pet_info.happiness);
+console.groupEnd();
+
+console.log(
+    "%c Giga Pet DevTools Project",
+    "color: blue; font-size: 20px; font-weight: bold;"
+); 
+// Project 3 - DevTools Practice
+
+$("#log-stats").click(function() {
+  console.log("Pet Name:", pet_info.name);
+  console.table(pet_info);
+  console.info("Pet statistics displayed");
+  console.warn("This is a practice warning");
+  console.debug("Debugging pet information");
+});
+
+$("#missing-image").click(function() {
+  fetch("missing-pet-image.png");
+});
+
+$("#type-error").click(function() {
+  let missingPet = null;
+  console.log(missingPet.name);
+});
+
+$("#slow-click").click(function() {
+  const start = performance.now();
+
+  while (performance.now() - start < 300) {
+    // Intentional slow operation
+  }
+
+  console.log("Slow click completed");
+});
+
+$("#preview-happiness").click(function() {
+  const bonus = $("#bonus").val();
+
+  if (bonus.trim() === "" || !Number.isFinite(Number(bonus))) {
+    $("#debug-result").text("Enter a valid number.");
+    return;
+  }
+
+  const replayBug = $("#replay-bug").is(":checked");
+
+  const preview = replayBug
+    ? pet_info.happiness + bonus
+    : pet_info.happiness + Number(bonus);
+
+  $("#debug-result").text("Preview Happiness: " + preview);
+});
 });
 </script>
 </body>

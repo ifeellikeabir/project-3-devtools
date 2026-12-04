@@ -1,23 +1,28 @@
-# ABIR-X | Cyber Companion
+# Abir-X Giga Pet
 
-## Project 2: Giga Pet
+## Project 3: Chrome DevTools and JavaScript Debugging
 
-**Course:** COMP 484 – Web Development
+**Course:** COMP 484 - Web Development
 
 **Student:** Abir Islam
 
 ## Project Description
 
-ABIR-X is an interactive virtual robot pet created using HTML, CSS, JavaScript, and jQuery. Users can interact with the robot through different actions that affect its weight and happiness.
+This project extends Project 2 by integrating Chrome DevTools
+and JavaScript debugging techniques into an interactive virtual pet.
 
 ## Features
 
-- **Treat:** Increases the robot's weight and happiness.
-- **Exercise:** Decreases weight and happiness.
-- **Play:** Increases happiness and decreases weight.
-- **Sleep:** Allows the robot to rest.
-- **Robot Animations:** Different animations appear when users interact with ABIR-X.
-- **Pet Statistics:** Displays the robot's current weight and happiness.
+- Give Treat, Play, Exercise, and Sleep
+- Interactive pet animations
+- Weight and happiness tracking
+- Console logging and warnings
+- Missing image 404 error demonstration
+- JavaScript TypeError demonstration
+- Slow click demonstration
+- Happiness Debugger
+- JavaScript breakpoints and variable inspection
+- Bug reproduction and correction
 
 ## Technologies Used
 
@@ -25,21 +30,13 @@ ABIR-X is an interactive virtual robot pet created using HTML, CSS, JavaScript, 
 - CSS3
 - JavaScript
 - jQuery
+- Chrome DevTools
 - GitHub Pages
+
+## Project Documentation
+
+[DevTools Documentation and Screenshots](COMP484_Project3_DevTools.pdf)
 
 ## Live Website
 
-https://ifeellikeabir.github.io/comp484-project2-main/
-
-## How to Use
-
-1. Open the website.
-2. View ABIR-X's current statistics.
-3. Click Treat, Exercise, Play, or Sleep.
-4. Watch the robot's animations and statistics change.
-
-## Author
-
-Abir Islam
-
-California State University, Northridge (CSUN)
+Coming soon.
